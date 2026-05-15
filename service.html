@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Dreams | Professional Electrical Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+        }
+
+        /* --- THE SINGLE PAGE WRAPPER (BOXED LAYOUT) --- */
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Header Styling */
+        .main-header {
+            width: 100%;
+            padding: 15px 40px;
+            background-color: #ffffff;
+            border-bottom: 2px solid #007bff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 12px;
+            color: #ff5722;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .btn-call {
+            background-color: #ff5722;
+            color: #ffffff;
+            border: 2px solid #ff5722;
+        }
+
+        .btn-book {
+            background-color: transparent;
+            color: #ff5722;
+            border: 1.5px solid #ff5722;
+        }
+
+        /* Navigation Bar - Matches Screenshot 223953 */
+        .nav-bar {
+            background-color: #d35400;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: 25px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            width: 320px;
+            /* Wider search bar as seen in screenshot */
+        }
+
+        .search-icon {
+            color: #333;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .search-container input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .nav-links li a .arrow {
+            font-size: 10px;
+            margin-left: 4px;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .cart-badge {
+            background: white;
+            color: #d35400;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            font-weight: bold;
+        }
+
+        /* ================= CART MODAL ================= */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .cart-container {
+            width: 380px;
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        .product-title {
+            margin: 20px 0;
+            font-size: 20px;
+        }
+
+        .add-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .qty-stepper {
+            display: flex;
+            gap: 15px;
+            background: #eee;
+            padding: 10px 16px;
+            border-radius: 10px;
+        }
+
+        .qty-stepper button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .amount {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .savings-banner {
+            background: #f9b496;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .book-now-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 40px;
+            border: none;
+            background: #e65e26;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .offer-card,
+        .promise-card {
+            border: 1px solid black;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .promise-card ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .divider {
+            margin: 25px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1024px) {
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .main-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .search-container {
+                width: 100%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+
+        @media(max-width:480px) {
+
+            .cart-container {
+                width: 95%;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+        /* Page Wrapper Styles */
+        .page-wrapper {
+            max-width: 1440px;
+            /* Standard wide-screen limit */
+            margin: 0 auto;
+            /* Centers the entire page content */
+            background-color: #ffffff;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+            /* Optional: subtle shadow for depth */
+            overflow-x: hidden;
+            /* Prevents unwanted horizontal scrolling */
+        }
+
+        /* Sections adjustment */
+        section {
+            width: 100%;
+        }
+
+        /* 
+   REUSE PREVIOUS CSS HERE 
+   Ensure you keep the media queries at the bottom of your CSS file
+   so they override the desktop styles correctly.
+*/
+
+        /* Media Query for Page Wrapper */
+        @media (max-width: 1440px) {
+            .page-wrapper {
+                margin: 0;
+                max-width: 100%;
+            }
+        }
+
+        /* Banner Container */
+        .services-banner {
+            background-color: #3b7cbd;
+            /* The blue shade from Screenshot 2026-05-13 104913.png */
+            color: white;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        /* Text Styling */
+        .content-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        .content-box h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .content-box p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Circular Image Styling */
+        .image-box {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .image-box img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            /* Makes the image circular */
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            /* Subtle border effect */
+        }
+
+        /* --- Media Query for Mobile --- */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column-reverse;
+                /* Stacks image on top or text on top */
+                text-align: center;
+            }
+
+            .content-box h1 {
+                font-size: 2rem;
+            }
+
+            .image-box img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .services-banner {
+                padding: 40px 20px;
+            }
+        }
+
+
+        /* Base Grid Setup */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            /* 3 columns for desktop */
+            gap: 30px;
+            padding: 40px;
+            background-color: #fff;
+        }
+
+        /* Card Styling */
+        .service-card {
+            border-radius: 25px;
+            overflow: hidden;
+            /* Ensures content stays within rounded corners */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Blue Content Area */
+        .card-content {
+            background-color: #0056b3;
+            /* Matches the blue in image_62ac9b.jpg */
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-grow: 1;
+        }
+
+        .text-group h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .text-group p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        /* Circle Arrow Button */
+        .arrow-btn {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #0056b3;
+            border-radius: 50%;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* --- Media Queries --- */
+
+        /* Tablet View: 2 Columns */
+        @media (max-width: 992px) {
+            .services-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile View: 1 Column */
+        @media (max-width: 600px) {
+            .services-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .card-image img {
+                height: 200px;
+            }
+        }
+
+        /* Base Styles */
+        .contact-section {
+            background-color: #d35e31;
+            /* Burnt orange background from image_62ac5d.png */
+            padding: 60px 20px;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            width: 100%;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        /* Left Content */
+        .contact-info {
+            flex: 1;
+            color: white;
+        }
+
+        .contact-info .subtitle {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            color: black;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            max-width: 400px;
+        }
+
+        .icon-circle {
+            background-color: #d35e31;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .info-text strong {
+            display: block;
+        }
+
+        /* Form Styling */
+        .contact-form {
+            flex: 1.2;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #e36836;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- Media Query for Mobile --- */
+        @media (max-width: 900px) {
+            .contact-container {
+                flex-direction: column;
+            }
+
+            .form-grid,
+            .full-width {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .contact-info,
+            .contact-form {
+                width: 100%;
+            }
+        }
+
+        /* --- THE FOOTER SECTION - Matches Screenshot 225718 --- */
+        .main-footer {
+            background-color: #d35400;
+            color: #ffffff;
+            padding: 60px 40px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-logo {
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 25px;
+        }
+
+        .social-icons a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            /* Hamburger menu logic would go here */
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <header class="main-header">
+            <div class="logo">
+                <img src="image/logo1.png" alt="Logo">
+                <span class="logo-text">Electric dreams</span>
+            </div>
+            <div class="header-actions">
+                <a href="tel:+911234567890" class="btn btn-call">Call(+91)1234567890</a>
+                <a href="#" class="btn btn-book">Book Now</a>
+            </div>
+        </header>
+
+        <nav class="nav-bar">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Search electricians">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="service.html">Services <i class="fa-solid fa-chevron-down arrow"></i></a></li>
+                <li><a href="emergency.html">Emergency electrician</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="areaweservice.html">Areas we services</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li>
+                    <a href="#" id="openCartBtn" class="cart">
+                        Cart
+                        <span class="cart-badge" id="cartBadge">1</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div id="cartModal" class="modal-overlay">
+
+            <div class="cart-container">
+
+                <div class="cart-header">
+                    <h2>Cart</h2>
+
+                    <span id="closeCart" class="close-icon">
+                        &times;
+                    </span>
+                </div>
+
+                <div class="product-section">
+
+                    <p class="product-title">
+                        Bulb/tubelight holder installation
+                    </p>
+
+                    <div class="add-section">
+
+                        <span>Add</span>
+
+                        <div class="qty-stepper">
+
+                            <button id="minus">-</button>
+
+                            <span id="qty">1</span>
+
+                            <button id="plus">+</button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="amount">
+                        Amount: <strong>₹109</strong>
+                    </p>
+
+                    <div class="savings-banner">
+                        Add ₹92 more to save on visitation fees
+                    </div>
+                    <!-- Replace 'next-page.html' with your actual target URL -->
+                    <a href="checkoutpage.html">
+                        <button class="book-now-btn">Book now</button>
+                    </a>
+                    <!-- 
+                    <button class="book-now-btn">
+                        Book now
+                    </button> -->
+
+                </div>
+
+                <hr class="divider">
+
+                <div class="offer-card">
+                    <h3>Get visitation fees offer</h3>
+                    <p>On orders above ₹200</p>
+                </div>
+
+                <hr class="divider">
+
+                <div class="promise-card">
+
+                    <h3>UC Promise</h3>
+
+                    <ul>
+                        <li>Verified professionals</li>
+                        <li>Hassle free booking</li>
+                        <li>Transparent pricing</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- <li><a href="cart.html" class="cart">Cart <span class="cart-badge">0</span></a></li> -->
+        </ul>
+        </nav>
+
+        <div class="page-wrapper">
+            <section class="services-banner">
+                <div class="container">
+                    <div class="content-box">
+                        <h1>Commercial Services</h1>
+                        <p>Our licensed electricians are experienced in handling the unique electrical demands of
+                            commercial
+                            properties, from offices and retail spaces to restaurants and warehouses.</p>
+                    </div>
+                    <div class="image-box">
+                        <!-- Replace with the actual image path from Screenshot 2026-05-13 104913.png -->
+                        <img src="image/ind11.jpg" alt="Electrician at work">
+                    </div>
+                </div>
+            </section>
+
+            <section class="services-container">
+                <!-- Repeat this card block for each service in image_62ac9b.jpg -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind2.jpg" alt="Lighting installation">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Lighting installation</h3>
+                            <p>Energy-efficient lighting solutions for your home or business.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind1.jpg" alt="Commercial electrician">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Commercial electrician</h3>
+                            <p>Specializes in installing, maintaining, and repairing.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind3.jpg" alt="Lighting installation">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Lighting installation</h3>
+                            <p>Energy-efficient lighting solutions for your home or business.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind4.jpg" alt="Commercial electrician">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Commercial electrician</h3>
+                            <p>Specializes in installing, maintaining, and repairing.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+                <!-- Add remaining cards here -->
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind5.jpg" alt="Lighting installation">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Lighting installation</h3>
+                            <p>Energy-efficient lighting solutions for your home or business.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind6.jpg" alt="Commercial electrician">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Commercial electrician</h3>
+                            <p>Specializes in installing, maintaining, and repairing.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind8.jpg" alt="Lighting installation">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Lighting installation</h3>
+                            <p>Energy-efficient lighting solutions for your home or business.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="card-image">
+                        <img src="image/ind6.jpg" alt="Commercial electrician">
+                    </div>
+                    <div class="card-content">
+                        <div class="text-group">
+                            <h3>Commercial electrician</h3>
+                            <p>Specializes in installing, maintaining, and repairing.</p>
+                        </div>
+                        <a href="book.html" class="arrow-btn">→</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-section">
+                <div class="contact-container">
+                    <!-- Left Side: Contact Info -->
+                    <div class="contact-info">
+                        <p class="subtitle">Get in Touch</p>
+                        <h2>Contact Electric Dreams</h2>
+
+                        <div class="info-card">
+                            <div class="icon-circle">📞</div>
+                            <div class="info-text">
+                                <strong>Call us 24/7</strong>
+                                <span>(+91)1234567890</span>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="icon-circle">📞</div>
+                            <div class="info-text">
+                                <strong>$ Callout free</strong>
+                                <span>During business hours (7.00 AM-5.00PM)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Contact Form -->
+                    <form class="contact-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" placeholder="First Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Last name</label>
+                                <input type="text" placeholder="Last Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" placeholder="Phone number">
+                            </div>
+                            <div class="form-group">
+                                <label>Email address</label>
+                                <input type="email" placeholder="Email id">
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Address (Optional)</label>
+                            <input type="text" placeholder="Address">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>How can we help?</label>
+                            <textarea placeholder="Type your message..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <br>
+        <br>
+        <br>
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <img src="image/logo1.png" alt="Electric Dreams" class="footer-logo">
+                    <p class="footer-desc">Voltaic Electrical provides expert residential, commercial, and emergency
+                        electrical services across Perth.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-google"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Lighting</a></li>
+                        <li><a href="#">Private Power Poles</a></li>
+                        <li><a href="#">Smoke Alarms</a></li>
+                        <li><a href="#">EV Chargers</a></li>
+                        <li><a href="#">Air Conditioning</a></li>
+                        <li><a href="#">Thermographic Imaging</a></li>
+                        <li><a href="#">View All</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Service Areas</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Reviews</a></li>
+                        <li><a href="#">Resources</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get in Touch</h4>
+                    <div class="contact-info">
+                        <p><i class="fa-solid fa-location-dot"></i> Location, Chennai</p>
+                        <p><i class="fa-solid fa-phone"></i> (+91)1234567890</p>
+                        <p><i class="fa-solid fa-envelope"></i> Support@electricdreams.com</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+
+        const cartModal = document.getElementById("cartModal");
+        const openCartBtn = document.getElementById("openCartBtn");
+        const closeCart = document.getElementById("closeCart");
+
+        openCartBtn.onclick = (e) => {
+            e.preventDefault();
+            cartModal.style.display = "flex";
+        }
+
+        closeCart.onclick = () => {
+            cartModal.style.display = "none";
+        }
+
+        window.onclick = (event) => {
+            if (event.target == cartModal) {
+                cartModal.style.display = "none";
+            }
+        }
+
+        /* QUANTITY */
+
+        let count = 1;
+
+        const qty = document.getElementById("qty");
+        const badge = document.getElementById("cartBadge");
+
+        document.getElementById("plus").onclick = () => {
+
+            count++;
+
+            qty.innerText = count;
+
+            badge.innerText = count;
+        }
+
+        document.getElementById("minus").onclick = () => {
+
+            if (count > 1) {
+
+                count--;
+
+                qty.innerText = count;
+
+                badge.innerText = count;
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

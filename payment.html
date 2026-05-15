@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Orange Card Section */
+        .orange-card {
+            background-color: #D96732;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 350px;
+        }
+
+        .item-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .item-img {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .payment-summary h4 {
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn-text {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* Form Section */
+        .form-container {
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            padding: 30px;
+            background: white;
+        }
+
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #777;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 80px;
+        }
+
+        /* Payment Buttons */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            padding: 10px;
+            border: 1px solid #444;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .btn-pay-now {
+            background-color: #D96732;
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            border-radius: 25px;
+            font-size: 18px;
+            display: block;
+            margin: 20px auto 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left Side: Summary and Date -->
+        <div class="summary-section">
+            <div class="orange-card">
+                <div class="item-info">
+                    <img src="placeholder.jpg" alt="Bulb holder" class="item-img">
+                    <div class="item-text">
+                        <h3>Bulb/tubelight holder installation</h3>
+                        <p>Light quantity : 1</p>
+                        <p>Amount ₹109</p>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <h4>Payment summary</h4>
+                    <div class="summary-row"><span>Item total</span><span>:₹109</span></div>
+                    <div class="summary-row"><span>Visitation fees</span><span>:₹60</span></div>
+                    <div class="summary-row"><span>Taxes and fees</span><span>:₹19</span></div>
+                    <hr>
+                    <div class="summary-row bold"><span>Total Amount</span><span>:₹188</span></div>
+                    <hr>
+                    <div class="summary-row"><span>Amount to pay</span><span>:₹188</span></div>
+                </div>
+
+                <div class="card-footer">
+                    <button class="btn-text">Delete</button>
+                    <button class="btn-text">Proceed</button>
+                </div>
+            </div>
+
+            <div class="date-picker-container">
+                <label>Select Services date</label>
+                <div class="date-input">
+                    <input type="date" placeholder="DD/MM/YY">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Checkout Form -->
+        <div class="checkout-form">
+            <h2>Checkout</h2>
+            <div class="form-container">
+                <h3>Customer details</h3>
+                <div class="grid-row">
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First Name">
+                    </div>
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                </div>
+
+                <div class="grid-row">
+                    <div class="input-group">
+                        <label>Email address</label>
+                        <input type="email" placeholder="Email id">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Phone number">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Address</label>
+                    <textarea placeholder="Address"></textarea>
+                </div>
+
+                <h3>Payment Details</h3>
+                <div class="payment-options">
+                    <button class="payment-method">Pay with <b>UPI</b></button>
+                    <button class="payment-method">Pay with <b>NET BANKING</b></button>
+                    <button class="payment-method">Pay with <b>Card VISA</b></button>
+                </div>
+
+                <button class="btn-pay-now">Pay Now</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
